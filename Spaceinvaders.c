@@ -1,5 +1,6 @@
 #include "spaceinvaders.h"
 #include "save.h"
+#include "scores.h"
 
 void initializeNewGame(Gamestate *state) {
     // Initialize variables
@@ -159,6 +160,11 @@ void endscreen(Gamestate *state, int quit) {
             printf("\n\n\n          GAME OVER!\n");
             printf("      Final Score: %d\n", state->score);
         }
+
+        addScore(state->score);
+        showScoresSorted();
+
+
         printf("\n      Press any key to exit...\n");
         _getch();
     }

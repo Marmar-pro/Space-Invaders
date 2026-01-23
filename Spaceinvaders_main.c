@@ -1,8 +1,11 @@
 #include "SpaceInvaders.h"
 #include "save.h"
+#include "scores.h"
+#include "logger.h"
 
 
 int main (){
+    initLogger();
     Gamestate state;
 
     
@@ -27,7 +30,7 @@ int main (){
             state.enemylaser = 'U';
             state.death = 'X';
 
-            
+
             system("cls");
             printf("\n\n\n          Game loaded successfully!\n");
             Sleep(1000);

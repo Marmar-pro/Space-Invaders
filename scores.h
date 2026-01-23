@@ -9,4 +9,7 @@ typedef struct {
 void addScore(int score);
 void showScoresSorted(void);
 
+//comparator for unit tests
+int compareScores(const void *a, const void *b);
+
 #endif
