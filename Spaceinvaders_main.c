@@ -167,32 +167,34 @@ int main (){
             if (buttonspress == 'p' || buttonspress == 'P'){
                 showpausemenu(&state, &quit);
             } else if (buttonspress == 'a' || buttonspress == 'A') {
-                for (int x = 0; x < WIDTH; x = x + 1){
-                    if (state.world[HEIGHT - 1][x + 1] == state.player) {
-                        state.world[HEIGHT - 1][x] =state.player;
-                        state.world[HEIGHT - 1][x + 1] = ' ';
+                for (int x = 0; x < state.width - 1; x++){
+                    if (state.world[state.height - 1][x + 1] == state.player) {
+                        state.world[state.height - 1][x] =state.player;
+                        state.world[state.height - 1][x + 1] = ' ';
                         state.playerpos = x; // update the location of the player
+                        break;
                     }
                 }
             }
             else if (buttonspress == 'd' || buttonspress == 'D') {
-                for (int x = WIDTH - 1; x > 0; x = x - 1){
-                    if (state.world[HEIGHT - 1][x - 1] == state.player) {
-                        state.world[HEIGHT - 1][x] =state.player;
-                        state.world[HEIGHT - 1][x - 1] = ' ';
+                for (int x = state.width - 1; x > 0; x--) {
+                    if (state.world[state.height - 1][x - 1] == state.player) {
+                        state.world[state.height - 1][x] =state.player;
+                        state.world[state.height - 1][x - 1] = ' ';
                         state.playerpos = x;
+                        break;
                     }
                 }
             
             }else if (buttonspress == ' ') {
 
             int canshoot = 1;
-            if (state.world[HEIGHT - 2][state.playerpos] == state.enemylaser) {
+            if (state.world[state.height - 2][state.playerpos] == state.enemylaser) {
                 canshoot = 0;
             }
                 
                 if (state.laseready > 1 && state.victory && canshoot) {
-                    state.world[HEIGHT - 2][state.playerpos] =state.playerslaser;
+                    state.world[state.height - 2][state.playerpos] =state.playerslaser;
                     state.laseready = 0;
                 }
             }
