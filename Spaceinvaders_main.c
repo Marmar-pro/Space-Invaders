@@ -1,4 +1,5 @@
 #include "SpaceInvaders.h"
+#include "save.h"
 
 
 int main (){
@@ -20,6 +21,13 @@ int main (){
             Sleep(2000);
             initializeNewGame(&state);
         } else {
+            state.player = '^';
+            state.enemy = 'W';
+            state.playerslaser = '|';
+            state.enemylaser = 'U';
+            state.death = 'X';
+
+            
             system("cls");
             printf("\n\n\n          Game loaded successfully!\n");
             Sleep(1000);

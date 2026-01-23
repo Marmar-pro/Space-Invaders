@@ -1,4 +1,5 @@
 #include "spaceinvaders.h"
+#include "save.h"
 
 void initializeNewGame(Gamestate *state) {
     // Initialize variables
@@ -28,7 +29,7 @@ void initializeNewGame(Gamestate *state) {
     // Create the world
     for (int x = 0; x < state->width; x++) {
         for (int y = 0; y < state->height; y++){
-            if ((y + 1) % 2 == 0 && y < 9 && x > 4 && x < WIDTH - 5 && x % 2 == 0) {
+            if ((y + 1) % 2 == 0 && y < 9 && x > 4 && x < state->width - 5 && x % 2 == 0) {
                 state->world[y][x] = 'W'; // enemy
                 state->totalEnemies++;
             }
@@ -37,7 +38,7 @@ void initializeNewGame(Gamestate *state) {
             }
         }
     }
-    state->world[HEIGHT - 1][state->playerpos] = '^'; // The player will start at on the second to last height and in the middle
+    state->world[state->height - 1][state->playerpos] = '^'; // The player will start at on the second to last height and in the middle
     state->currentEnemies = state->totalEnemies;
 }
 //
@@ -73,31 +74,6 @@ void printworld(Gamestate *state) {
     }
 }
 
-void savegame(Gamestate *state){
-    FILE *file = fopen("savegame.dat", "wb");
-    if (file == NULL) {
-        printf("Could not save the game!\n");
-        return;
-    }
-
-    fwrite(state, sizeof(Gamestate), 1, file);
-    fclose(file);
-
-    system("cls");
-    printf("\n\n\n          GAME SAVED!\n");
-    printf("\n      Press any key to continue...\n");
-    _getch();
-}
-
-int loadgame(Gamestate *state) {
-    FILE *file = fopen("savegame.dat", "rb");
-    if (file == NULL) {
-        return 0;
-    }
-    fread(state, sizeof(Gamestate), 1, file);
-    fclose(file);
-    return 1;
-}
 void showpausemenu(Gamestate *state, int *quit) {
     system("cls");
     printf("\n\n\n          GAME PAUSED\n\n");
@@ -146,9 +122,9 @@ int showMainMenu() {
 
 
 void EnemyLasersmove(Gamestate *state) {
-    for(int x = 0; x < WIDTH; x++){
-        for(int y = HEIGHT - 1; y >= 0; y--){
-            if (state->i % 2 == 0 && y < HEIGHT - 1 && state->world[y][x] == state->enemylaser) {
+    for(int x = 0; x < state->width; x++){
+        for(int y = state->height - 1; y >= 0; y--){
+            if (state->i % 2 == 0 && y < state->height - 1 && state->world[y][x] == state->enemylaser) {
                 if (state->world[y+1][x] == state->player) {
                     // Game over
                     state->world[y+1][x] = state->death;
@@ -165,7 +141,7 @@ void EnemyLasersmove(Gamestate *state) {
                 } else {
                     state->world[y][x] = ' ';
                 }
-            } else if (state->i % 2 == 0 && y == HEIGHT - 1 && state->world[y][x] == state->enemylaser) {
+            } else if (state->i % 2 == 0 && y == state->height - 1 && state->world[y][x] == state->enemylaser) {
                 // Remove enemy lasers that reach the bottom
                 state->world[y][x] = ' ';
             }

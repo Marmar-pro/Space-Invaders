@@ -36,8 +36,6 @@ typedef struct {
 
 // Function declarations
 void printworld(Gamestate *state);
-void savegame(Gamestate *state);
-int loadgame(Gamestate *state);
 void showpausemenu(Gamestate *state, int *quit);
 void initializeNewGame(Gamestate *state);
 int showMainMenu();
