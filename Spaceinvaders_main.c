@@ -95,15 +95,15 @@ int main (){
         if (state.i % enemeyspeed == 0) {
             int shouldChangeDirection = 0;
             if (state.direction == 'l') {
-                for (int y = 0; y < HEIGHT; y++) {
+                for (int y = 0; y < state.height; y++) {
                     if (state.world[y][0] == state.enemy) {
                         shouldChangeDirection = 1;
                         break;
                     }
                 }
             } else {
-                for (int y = 0; y < HEIGHT; y++) {
-                    if (state.world[y][WIDTH - 1] == state.enemy) {
+                for (int y = 0; y < state.height; y++) {
+                    if (state.world[y][state.width - 1] == state.enemy) {
                         shouldChangeDirection = 1;
                         break;
                     }
@@ -117,8 +117,8 @@ int main (){
 
             if (state.drop) {
                 // Drop down one row
-                for (int y = HEIGHT - 1; y > 0; y--) {
-                    for (int x = 0; x < WIDTH; x++) {
+                for (int y = state.height - 1; y > 0; y--) {
+                    for (int x = 0; x < state.width; x++) {
                         if (state.world[y-1][x] == state.enemy) {
                             state.world[y][x] = state.enemy;
                             state.world[y-1][x] = ' ';
@@ -129,8 +129,8 @@ int main (){
             } else {
                 // Move sideways 
                 if (state.direction == 'l') {
-                    for (int x = 0; x < WIDTH - 1; x++) {
-                        for (int y = 0; y < HEIGHT; y++) {
+                    for (int x = 0; x < state.width - 1; x++) {
+                        for (int y = 0; y < state.height; y++) {
                             if (state.world[y][x+1] == state.enemy) {
                                 state.world[y][x] = state.enemy;
                                 state.world[y][x+1] = ' ';
@@ -138,8 +138,8 @@ int main (){
                         }
                     }
                 } else {
-                    for (int x = WIDTH - 1; x > 0; x--) {
-                        for (int y = 0; y < HEIGHT; y++) {
+                    for (int x = state.width - 1; x > 0; x--) {
+                        for (int y = 0; y < state.height; y++) {
                             if (state.world[y][x-1] == state.enemy) {
                                 state.world[y][x] = state.enemy;
                                 state.world[y][x-1] = ' ';
@@ -150,8 +150,8 @@ int main (){
             }
         
             // Check if enemies reached the bottom
-            for (int x = 0; x < WIDTH; x++) {
-                if (state.world[HEIGHT - 1][x] == state.enemy) {
+            for (int x = 0; x < state.width; x++) {
+                if (state.world[state.height - 1][x] == state.enemy) {
                     state.victory = 0;
                 }
             }
