@@ -2,6 +2,14 @@
 
 void initializeNewGame(Gamestate *state) {
     // Initialize variables
+    state->width = WIDTH; //
+    state->height = HEIGHT;
+
+    state->world = malloc(state->height * sizeof(char *));
+    for (int i = 0; i < state->height; i++) {
+        state->world[i] = malloc(state->width * sizeof(char)); //
+    }
+
     state->score = 0;
     state->victory = 1;
     state->laseready = 1;
@@ -18,8 +26,8 @@ void initializeNewGame(Gamestate *state) {
     state->death = 'X';
     
     // Create the world
-    for (int x = 0; x < WIDTH; x++) {
-        for (int y = 0; y < HEIGHT; y++){
+    for (int x = 0; x < state->width; x++) {
+        for (int y = 0; y < state->height; y++){
             if ((y + 1) % 2 == 0 && y < 9 && x > 4 && x < WIDTH - 5 && x % 2 == 0) {
                 state->world[y][x] = 'W'; // enemy
                 state->totalEnemies++;
@@ -32,14 +40,14 @@ void initializeNewGame(Gamestate *state) {
     state->world[HEIGHT - 1][state->playerpos] = '^'; // The player will start at on the second to last height and in the middle
     state->currentEnemies = state->totalEnemies;
 }
-
+//
 void gotoxy(int x, int y) {     // Moves the console cursor to position (x, y). This decides where the next printf() will start printing
     COORD coord;
     coord.X = x;
     coord.Y = y;
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
 }
-
+//
 void hideCursor() {          //Hides the blinking cursor in the console window.
     CONSOLE_CURSOR_INFO info;
     info.dwSize = 1;    //cursor size
@@ -51,17 +59,17 @@ void hideCursor() {          //Hides the blinking cursor in the console window.
 
 void printworld(Gamestate *state) {
     gotoxy(0, 0);
-    printf("                       SCORE:   %d", state -> score);
+    printf("SCORE: %-10d\n", state->score); //
     printf("\n");
         
-    for (int y = 0; y< HEIGHT; y++){
+    for (int y = 0; y< state->height; y++){
         printf("|");
 
-        for (int x = 0; x < WIDTH; x++) {
+        for (int x = 0; x < state->width; x++) {
             printf("%c", state->world[y][x]);
         }
         printf("|");
-        printf("\n");
+        printf("%*s\n", 60, "");
     }
 }
 

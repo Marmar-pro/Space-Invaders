@@ -14,7 +14,9 @@
 // Structure definition
 typedef struct {
     int x, y, yi;
-    char world[HEIGHT][WIDTH];
+    char **world; //
+    int width; //
+    int height; //
     int score;
     int victory;
     int laseready;

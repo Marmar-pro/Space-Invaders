@@ -5,7 +5,7 @@ int main (){
     Gamestate state;
 
     
-    hideCursor();
+    hideCursor(); //
     srand(time(NULL));
     //menu
     char menuchoice = showMainMenu();
@@ -67,15 +67,15 @@ int main (){
         }
 
         //player laser
-        for (int x = 0; x < WIDTH; x++) {
-            for(int y = 0; y < HEIGHT - 1; y++) {
+        for (int x = 0; x < state.width; x++) {    //
+            for(int y = 0; y < state.height; y++) {  //
                 if (y > 0 && state.world[y][x] == state.playerslaser && state.world[y-1][x] == state.enemy) {
                     state.world[y][x] = ' ';
                     state.world[y - 1][x] = state.death;
                     state.currentEnemies --;
                     state.score += 100;
                 
-                }else if (state.world[y][x] == state.playerslaser && state.world[y - 1][x] == state.enemylaser) {
+                }else if (y > 0 && state.world[y][x] == state.playerslaser && state.world[y - 1][x] == state.enemylaser) {
                     state.world[y][x] = ' ';
                 
                 }else if (state.world[y][x] == state.playerslaser && y == 0){
@@ -201,6 +201,12 @@ int main (){
         }
         // add a win and lose screen (complete)
         endscreen(&state, quit);
+
+        for (int i = 0; i < state.height; i++) {
+            free(state.world[i]);
+        }
+        free(state.world);
+
         return 0;
     }
     //printf("\nPress any key to exit...\n");
