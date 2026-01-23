@@ -48,18 +48,18 @@ int main (){
 
         
         //enemy shooting
-        for (int x = 0; x < WIDTH; x++) {
-            for(int y = 0; y < HEIGHT - 1; y++) {  // Changed to HEIGHT - 1
+        for (int x = 0; x < state.width; x++) {
+            for(int y = 0; y < state.height - 1; y++) {  // Changed to HEIGHT - 1
                 if ((state.i % 5) == 0 && (state.world[y][x] == state.enemy) && (rand() % 15) > 12 && state.world[y+1][x] != state.playerslaser) {
                     int enemyready = 0;
-                    for (int yi = y+1; yi < HEIGHT; yi++){
+                    for (int yi = y+1; yi < state.height; yi++){
                         if (state.world[yi][x] == state.enemy) {
                             enemyready = 0;
                             break;
                         }
                         enemyready = 1;
                     }
-                    if (enemyready && y + 1 < HEIGHT) {  // Added boundary check
+                    if (enemyready && y + 1 < state.height) {  // Added boundary check
                         state.world[y+1][x] = state.enemylaser;
                     }
                 }
