@@ -163,6 +163,7 @@ void endscreen(Gamestate *state, int quit) {
 
         addScore(state->score);
         showScoresSorted();
+        fflush(stdout);
 
 
         printf("\n      Press any key to exit...\n");

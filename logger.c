@@ -1,6 +1,8 @@
 #include "logger.h"
 #include <stdio.h>
 #include <time.h>
+#include <stdlib.h>
+
 
 static time_t startTime;
 
