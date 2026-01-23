@@ -159,24 +159,39 @@ void EnemyLasersmove(Gamestate *state) {
     }   
 }
 
-void endscreen(const Gamestate *state, int quit) {
-    if (!quit) {
-        system("cls");
-        if (state->currentEnemies == 0) {
-            printf("\n\n\n          %s\n", MSG_YOU_WIN);
-            printf("      %s", MSG_FINAL_SCORE);
-            printf("%d\n", state->score);
-        } else {
-            printf("\n\n\n          %s\n", MSG_GAME_OVER);
-            printf(MSG_FINAL_SCORE, state->score);
-        }
-
-        addScore(state->score);
-        showScoresSorted();
-        fflush(stdout);
-
-
-        printf("\n      %s", MSG_PRESS_KEY);
+void clearInputBuffer(void) {
+    while (_kbhit()) {
         _getch();
     }
+}
+
+
+void endscreen(const Gamestate *state, int quit) {
+    if (quit) {
+            return;
+    }
+
+    system("cls");
+
+    if (state->currentEnemies == 0) {
+        printf("\n\n\n          %s\n", MSG_YOU_WIN);
+    } else {
+        printf("\n\n\n          %s\n", MSG_GAME_OVER);
+    }
+
+    printf("      ");
+    printf(MSG_FINAL_SCORE, state->score);
+
+    addScore(state->score);
+    showScoresSorted();
+
+    /* IMPORTANT PART */
+    clearInputBuffer();   // <-- flush old inputs
+
+    printf("\nPress Q to exit...\n");
+
+    char key;
+    do {
+        key = _getch();
+    } while (key != 'q' && key != 'Q');
 }

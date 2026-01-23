@@ -42,7 +42,7 @@
 #define MSG_YOU_WIN "YOU WIN!"
 #define MSG_GAME_OVER "GAME OVER!"
 #define MSG_FINAL_SCORE "Final Score: %d\n"
-#define MSG_PRESS_KEY "Press any key to exit...\n"
+#define MSG_PRESS_KEY "Press Q to exit...\n"
 
 
 // Structure definition
@@ -79,4 +79,6 @@ void EnemyLasersmove(Gamestate *state);
 void endscreen(const Gamestate *state, int quit);
 void gotoxy(int x, int y);
 void hideCursor();
+void clearInputBuffer(void);
+
 #endif
