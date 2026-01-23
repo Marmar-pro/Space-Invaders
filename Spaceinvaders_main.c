@@ -1,3 +1,12 @@
+/*
+ * File: Spaceinvaders_main.c
+ * Author: Martynas Cirtautas
+ * Date: 2024-01-23
+ * Version: 1.0
+ * Description: Main entry point for Space Invaders game.
+ *              Handles game initialization, main game loop, and user input.
+ */
+
 #include "SpaceInvaders.h"
 #include "save.h"
 #include "scores.h"
@@ -48,19 +57,20 @@ int main (){
     // The loop to rule them all
     while (state.currentEnemies > 0 && state.victory && !quit) {
         int enemeyspeed = 1 + 10 * state.currentEnemies / state.totalEnemies; // enemy speed depends on how many still are alive
-        state.laseready ++;
+        state.laseready++;
     
 
         printworld(&state);
 
 
         // enemy laser
+
         EnemyLasersmove(&state);
 
         
         //enemy shooting
         for (int x = 0; x < state.width; x++) {
-            for(int y = 0; y < state.height - 1; y++) {  // Changed to HEIGHT - 1
+            for (int y = 0; y < state.height - 1; y++) {  // Changed to HEIGHT - 1
                 if ((state.i % 5) == 0 && (state.world[y][x] == state.enemy) && (rand() % 15) > 12 && state.world[y+1][x] != state.playerslaser) {
                     int enemyready = 0;
                     for (int yi = y+1; yi < state.height; yi++){
@@ -78,8 +88,9 @@ int main (){
         }
 
         //player laser
+
         for (int x = 0; x < state.width; x++) {    //
-            for(int y = 0; y < state.height; y++) {  //
+            for (int y = 0; y < state.height; y++) {  //
                 if (y > 0 && state.world[y][x] == state.playerslaser && state.world[y-1][x] == state.enemy) {
                     state.world[y][x] = ' ';
                     state.world[y - 1][x] = state.death;
@@ -103,6 +114,7 @@ int main (){
             }
         }
            // enemy movement
+
         if (state.i % enemeyspeed == 0) {
             int shouldChangeDirection = 0;
             if (state.direction == 'l') {
@@ -168,6 +180,7 @@ int main (){
             }
         }
             //Player controlled moves
+            
             // fix so that when you press a or d it doents continously keep going left or right 
             //until you press something else
             char buttonspress = '\0';

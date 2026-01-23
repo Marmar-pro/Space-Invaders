@@ -1,3 +1,12 @@
+/*
+ * File: SpaceInvaders.c
+ * Author: Martynas Cirtautas
+ * Date: 2024-01-23
+ * Version: 1.0
+ * Description: Core game logic implementation including world rendering,
+ *              game state management, and game mechanics.
+ */
+
 #include "spaceinvaders.h"
 #include "save.h"
 #include "scores.h"
@@ -123,8 +132,8 @@ int showMainMenu() {
 
 
 void EnemyLasersmove(Gamestate *state) {
-    for(int x = 0; x < state->width; x++){
-        for(int y = state->height - 1; y >= 0; y--){
+    for (int x = 0; x < state->width; x++){
+        for (int y = state->height - 1; y >= 0; y--){
             if (state->i % 2 == 0 && y < state->height - 1 && state->world[y][x] == state->enemylaser) {
                 if (state->world[y+1][x] == state->player) {
                     // Game over

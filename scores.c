@@ -1,3 +1,11 @@
+/*
+ * File: scores.c
+ * Author: Martynas Cirtautas
+ * Date: 2024-01-23
+ * Version: 1.0
+ * Description: Implementation of score persistence and sorting.
+ */
+
 #include "scores.h"
 #include <stdio.h>
 #include <stdlib.h>

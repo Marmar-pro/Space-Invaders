@@ -1,3 +1,11 @@
+/*
+ * File: scores.h
+ * Author: Martynas Cirtautas
+ * Date: 2024-01-23
+ * Version: 1.0
+ * Description: Header file for score tracking and leaderboard functionality.
+ */
+
 #ifndef SCORES_H
 #define SCORES_H
 

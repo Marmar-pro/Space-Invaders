@@ -1,3 +1,12 @@
+/*
+ * File: SpaceInvaders.h
+ * Author: Martynas Cirtautas
+ * Date: 2024-01-23
+ * Version: 1.0
+ * Description: Header file containing game constants, structures, and function declarations
+ *              for the Space Invaders game.
+ */
+
 #ifndef SPACEINVADERS_H
 #define SPACEINVADERS_H
 
@@ -13,8 +22,10 @@
 
 // Structure definition
 typedef struct {
-    int x, y, yi;
-    char **world; //
+    int x;
+    int y;
+    int yi;
+    char **world;   // 2D game grid [height][width]
     int width; //
     int height; //
     int score;
