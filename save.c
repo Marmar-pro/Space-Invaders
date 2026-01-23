@@ -8,8 +8,8 @@
 
 #include "save.h"
 
-int savegame(Gamestate *state) {
-    FILE *file = fopen("savegame.dat", "wb");
+int savegame(const Gamestate *state) {
+    FILE *file = fopen(SAVEGAME_FILE, "wb");
     if (!file) return 0;
 
     // save basic data (NO POINTERS)
@@ -36,7 +36,7 @@ int savegame(Gamestate *state) {
 
 
 int loadgame(Gamestate *state) {
-    FILE *file = fopen("savegame.dat", "rb");
+    FILE *file = fopen(SAVEGAME_FILE, "rb");
     if (!file) return 0;
 
     // load basic data

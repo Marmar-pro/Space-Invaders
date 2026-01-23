@@ -9,6 +9,11 @@
 #ifndef SCORES_H
 #define SCORES_H
 
+// UI Messages
+#define MSG_NO_SCORES "No scores recorded yet.\n"
+#define MSG_SCORES_HEADER "==============================\n        TOP 10 SCORES\n=============================="
+#define MSG_TOTAL_GAMES "Total games played: %d\n\n"
+
 typedef struct {
     int score;
     int gamesPlayed;

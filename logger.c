@@ -15,7 +15,7 @@
 static time_t startTime;
 
 static void logOnExit(void) {
-    FILE *file = fopen("game.log", "a");
+    FILE *file = fopen(LOG_FILE, "a");
     if (!file) return;
 
     time_t endTime = time(NULL);
@@ -26,7 +26,7 @@ static void logOnExit(void) {
 }
 
 void initLogger(void) {
-    FILE *file = fopen("game.log", "a");
+    FILE *file = fopen(LOG_FILE, "a");
     if (!file) return;
 
     startTime = time(NULL);

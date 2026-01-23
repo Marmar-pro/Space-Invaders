@@ -11,7 +11,9 @@
 
 #include "spaceinvaders.h"
 
-int savegame(Gamestate *state);
+#define SAVEGAME_FILE "savegame.dat"
+
+int savegame(const Gamestate *state);
 int loadgame(Gamestate *state);
 
 #endif

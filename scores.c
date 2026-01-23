@@ -57,7 +57,7 @@ int compareScores(const void *a, const void *b) {
 void showScoresSorted(void) {
     FILE *file = fopen(SCORES_FILE, "rb");
     if (!file) {
-        printf("\nNo scores recorded yet.\n");
+        printf("\n%s", MSG_NO_SCORES);
         return;
     }
 
@@ -82,10 +82,9 @@ void showScoresSorted(void) {
 
     qsort(arr, count, sizeof(PlayerStat), compareScores);
 
-    printf("\n==============================\n");
-    printf("        TOP 10 SCORES\n");
-    printf("==============================\n");
-    printf("Total games played: %d\n\n", totalGames);
+    printf("\n%s\n", MSG_SCORES_HEADER);
+    printf(MSG_TOTAL_GAMES, totalGames);
+
 
     int limit = (count < MAX_SCORES) ? count : MAX_SCORES;
 

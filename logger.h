@@ -9,6 +9,8 @@
 #ifndef LOGGER_H
 #define LOGGER_H
 
+#define LOG_FILE "game.log"
+
 void initLogger(void);
 
 #endif

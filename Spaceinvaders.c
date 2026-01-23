@@ -84,14 +84,14 @@ void printworld(Gamestate *state) {
     }
 }
 
-void showpausemenu(Gamestate *state, int *quit) {
+void showpausemenu(const Gamestate *state, int *quit) {
     system("cls");
-    printf("\n\n\n          GAME PAUSED\n\n");
-    printf("          1. Resume\n");
-    printf("          2. Save Game\n");
-    printf("          3. Save and Quit\n");
-    printf("          4. Quit without Saving\n");
-    printf("\n          Choose option: ");
+    printf("\n\n\n          %s\n\n", MSG_PAUSED);
+    printf("          %s\n", MSG_RESUME);
+    printf("          %s\n", MSG_SAVE);
+    printf("          %s\n", MSG_SAVE_QUIT);
+    printf("          %s\n", MSG_QUIT);
+    printf("\n          %s", MSG_CHOOSE);
 
     char pick = _getch();
 
@@ -115,16 +115,16 @@ void showpausemenu(Gamestate *state, int *quit) {
 int showMainMenu() {
     system("cls");
     printf("\n\n\n");
-    printf("          ==   SPACE INVADERS GAME  ==\n");
-    printf("         How to play: \n");
-    printf("         a and d to move, space to shoot: \n");
-    printf("         and p to pause the game (and save if you want) \n\n");
-    printf("         You are ^, enemies are W\n");
-    printf("         Friendly lasers |, unfriendly lasers U\n\n");
-    printf("          1. New Game\n");
-    printf("          2. Load Game\n");
-    printf("          3. Exit\n");
-    printf("\n          Choose option: ");
+    printf("          %s\n", MSG_TITLE);
+    printf("         %s\n", MSG_HOW_TO_PLAY);
+    printf("         %s\n", MSG_CONTROLS);
+    printf("         %s\n\n", MSG_PAUSE);
+    printf("         %s\n", MSG_CHARACTERS1);
+    printf("         %s\n\n", MSG_CHARACTERS2);
+    printf("          %s\n", MSG_NEW_GAME_OPTION);
+    printf("          %s\n", MSG_LOAD_GAME_OPTION);
+    printf("          %s\n", MSG_EXIT_OPTION);
+    printf("\n          %s", MSG_CHOOSE);
     
     char choice = _getch();
     return choice;
@@ -159,15 +159,16 @@ void EnemyLasersmove(Gamestate *state) {
     }   
 }
 
-void endscreen(Gamestate *state, int quit) {
+void endscreen(const Gamestate *state, int quit) {
     if (!quit) {
         system("cls");
         if (state->currentEnemies == 0) {
-            printf("\n\n\n          YOU WIN!\n");
-            printf("      Final Score: %d\n", state->score);
+            printf("\n\n\n          %s\n", MSG_YOU_WIN);
+            printf("      %s", MSG_FINAL_SCORE);
+            printf("%d\n", state->score);
         } else {
-            printf("\n\n\n          GAME OVER!\n");
-            printf("      Final Score: %d\n", state->score);
+            printf("\n\n\n          %s\n", MSG_GAME_OVER);
+            printf(MSG_FINAL_SCORE, state->score);
         }
 
         addScore(state->score);
@@ -175,7 +176,7 @@ void endscreen(Gamestate *state, int quit) {
         fflush(stdout);
 
 
-        printf("\n      Press any key to exit...\n");
+        printf("\n      %s", MSG_PRESS_KEY);
         _getch();
     }
 }

@@ -28,8 +28,8 @@ int main (){
     } else if (menuchoice == '2') {
         if (!loadgame(&state)) {
             system("cls");
-            printf("\n\n\n          No saved game found!\n");
-            printf("          Starting new game...\n");
+            printf("\n\n\n          %s\n", MSG_NO_SAVE);
+            printf("          %s\n", MSG_NEW_GAME);
             Sleep(2000);
             initializeNewGame(&state);
         } else {
@@ -41,7 +41,7 @@ int main (){
 
 
             system("cls");
-            printf("\n\n\n          Game loaded successfully!\n");
+            printf("\n\n\n          %s\n", MSG_GAME_LOADED);
             Sleep(1000);
         }
     } else {
@@ -180,7 +180,7 @@ int main (){
             }
         }
             //Player controlled moves
-            
+
             // fix so that when you press a or d it doents continously keep going left or right 
             //until you press something else
             char buttonspress = '\0';
