@@ -1,7 +1,9 @@
-.out
-.o
-.obj
-.zip
-.log
-.vscode
-.txt
+*.o
+*.obj
+*.exe
+*.out
+*.zip
+*.log
+*.dat
+.vscode/
+*.d
